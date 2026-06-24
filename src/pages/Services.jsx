@@ -1,239 +1,313 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { FiGlobe, FiSmartphone, FiCode, FiDatabase, FiCloud, FiLayout, FiArrowRight, FiCheck } from 'react-icons/fi'
+import { FiArrowRight } from 'react-icons/fi'
 
 const services = [
   {
-    icon: <FiGlobe size={24} />,
+    num: '01',
     title: 'Web Application Development',
-    desc: 'Custom web applications built with React, Next.js, and modern technologies. From MVPs to enterprise-grade systems.',
-    features: ['Single Page Applications', 'Progressive Web Apps', 'Real-time features', 'SEO Optimized'],
-    color: '#563d35',
+    desc: 'Custom web applications built with React and Next.js — from MVPs to enterprise-scale systems. Every line of code optimized for performance, accessibility, and long-term maintainability.',
+    tags: ['React', 'Next.js', 'TypeScript', 'Node.js'],
   },
   {
-    icon: <FiSmartphone size={24} />,
+    num: '02',
     title: 'Mobile App Development',
-    desc: 'Cross-platform iOS & Android apps using React Native and Flutter that deliver native-like performance.',
-    features: ['iOS & Android', 'App Store Deployment', 'Push Notifications', 'Offline Support'],
-    color: '#10b981',
+    desc: 'Cross-platform iOS & Android apps using Flutter and React Native. Native performance, beautiful interfaces, and seamless App Store deployment.',
+    tags: ['Flutter', 'React Native', 'Firebase', 'iOS', 'Android'],
   },
   {
-    icon: <FiCode size={24} />,
-    title: 'Frontend Development',
-    desc: 'Pixel-perfect, responsive UI implementations that turn designs into fast, accessible web experiences.',
-    features: ['Responsive Design', 'Animations', 'Accessibility', 'Performance Optimization'],
-    color: '#563d35',
+    num: '03',
+    title: 'Backend & API Engineering',
+    desc: 'Scalable REST and GraphQL APIs, database architecture, authentication systems, and third-party integrations that power modern applications.',
+    tags: ['Node.js', 'GraphQL', 'PostgreSQL', 'MongoDB', 'Redis'],
   },
   {
-    icon: <FiDatabase size={24} />,
-    title: 'Backend & API Development',
-    desc: 'Scalable REST & GraphQL APIs, database design, and server-side logic built with Node.js, Express, and more.',
-    features: ['REST & GraphQL APIs', 'Database Design', 'Authentication', 'Third-party Integrations'],
-    color: '#f59e0b',
-  },
-  {
-    icon: <FiCloud size={24} />,
+    num: '04',
     title: 'Cloud & DevOps',
-    desc: 'CI/CD pipelines, cloud deployment on AWS/GCP, and infrastructure setup for reliable, scalable applications.',
-    features: ['AWS / Firebase', 'CI/CD Pipelines', 'Docker & Containers', 'Performance Monitoring'],
-    color: '#06b6d4',
+    desc: 'CI/CD pipelines, Docker containerization, AWS infrastructure setup, and performance monitoring for reliable, globally distributed applications.',
+    tags: ['AWS', 'Docker', 'GitHub Actions', 'Vercel'],
   },
   {
-    icon: <FiLayout size={24} />,
-    title: 'UI/UX Consulting',
-    desc: 'Design system creation, wireframing, and prototyping to help your product look great and feel intuitive.',
-    features: ['Design Systems', 'Wireframing', 'Prototyping', 'User Research'],
-    color: '#ec4899',
+    num: '05',
+    title: 'UI/UX Design & Prototyping',
+    desc: 'Design systems, wireframes, and interactive prototypes in Figma that align business goals with user needs — before a single line of code is written.',
+    tags: ['Figma', 'Design Systems', 'Prototyping', 'User Research'],
+  },
+  {
+    num: '06',
+    title: 'Technical Consulting',
+    desc: 'Architecture reviews, technology selection, team mentoring, and code audits. I help teams build things right — not just fast.',
+    tags: ['Architecture', 'Code Review', 'Team Mentoring', 'Tech Strategy'],
   },
 ]
 
 const process = [
-  { step: '01', title: 'Discovery', desc: 'We discuss your goals, requirements, and define the project scope.' },
-  { step: '02', title: 'Planning', desc: 'Detailed roadmap, tech stack selection, and milestone planning.' },
-  { step: '03', title: 'Build', desc: 'Iterative development with regular demos and feedback loops.' },
-  { step: '04', title: 'Launch', desc: 'Deployment, testing, and post-launch support to ensure success.' },
+  { step: '01', title: 'Discovery', desc: 'Deep-dive into your goals, users, and technical constraints to define exactly what we\'re building and why.' },
+  { step: '02', title: 'Architecture', desc: 'Design the system: tech stack selection, data models, API contracts, and a clear milestone roadmap.' },
+  { step: '03', title: 'Build', desc: 'Iterative development with weekly demos. You always know what\'s happening and can redirect at any point.' },
+  { step: '04', title: 'Ship & Support', desc: 'Production deployment, monitoring setup, and hands-on support to ensure a smooth and successful launch.' },
 ]
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i = 0) => ({
+    opacity: 1, y: 0,
+    transition: { duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
+  }),
+}
 
 export default function Services() {
   return (
-    <main style={{ paddingTop: '70px', background: '#e7e1db' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 1.5rem' }}>
+    <main style={{ paddingTop: '72px', background: '#0a0a0a' }}>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          style={{ textAlign: 'center', marginBottom: '4rem' }}
-        >
-          <span style={{
-            display: 'inline-block',
-            background: 'rgba(86,61,53,0.1)',
-            border: '1px solid rgba(86,61,53,0.25)',
-            color: '#563d35',
-            padding: '4px 14px', borderRadius: '100px',
-            fontSize: '12px', fontWeight: '500',
-            marginBottom: '1rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-          }}>What I Offer</span>
-          <h1 style={{
-            fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '800',
-            color: '#1c1917', letterSpacing: '-1px',
-            marginBottom: '1rem', fontFamily: 'Space Grotesk, sans-serif',
-          }}>
-            Services &
-            <span style={{
-              background: 'linear-gradient(135deg, #563d35, #563d35)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-            }}> Expertise</span>
-          </h1>
-          <p style={{ color: '#57534e', fontSize: '16px', maxWidth: '520px', margin: '0 auto', lineHeight: '1.8' }}>
-            From concept to deployment, I provide end-to-end development services tailored to your needs.
-          </p>
-        </motion.div>
-
-        {/* Services Grid */}
+      {/* ── HERO ─────────────────────────────────────────────────────────────── */}
+      <section style={{
+        padding: '7rem 2rem 6rem',
+        maxWidth: '1240px', margin: '0 auto',
+        position: 'relative', overflow: 'hidden',
+      }}>
         <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
-          gap: '1.5rem', marginBottom: '6rem',
-        }}>
-          {services.map((service, i) => (
-            <motion.div
-              key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -5 }}
-              style={{
-                background: '#f0ebe5',
-                border: '1px solid rgba(0,0,0,0.07)',
-                borderRadius: '18px', padding: '2rem',
-                transition: 'all 0.3s ease',
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = `${service.color}40`
-                e.currentTarget.style.boxShadow = `0 8px 30px ${service.color}12`
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = 'rgba(0,0,0,0.07)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              <div style={{
-                width: '52px', height: '52px',
-                background: `${service.color}12`,
-                border: `1px solid ${service.color}28`,
-                borderRadius: '14px',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: service.color, marginBottom: '1.2rem',
-              }}>{service.icon}</div>
+          position: 'absolute', top: 0, right: '5%',
+          width: '500px', height: '400px',
+          background: 'radial-gradient(ellipse, rgba(201,168,130,0.07) 0%, transparent 70%)',
+          filter: 'blur(60px)', pointerEvents: 'none',
+        }} />
 
-              <h3 style={{
-                color: '#1c1917', fontSize: '17px', fontWeight: '700',
-                marginBottom: '10px', fontFamily: 'Space Grotesk, sans-serif',
-              }}>{service.title}</h3>
-              <p style={{ color: '#78716c', fontSize: '13px', lineHeight: '1.7', marginBottom: '1.4rem' }}>
-                {service.desc}
-              </p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          style={{
+            color: '#c9a882', fontSize: '11px', letterSpacing: '3px',
+            fontFamily: 'Space Grotesk, sans-serif', fontWeight: '600',
+            textTransform: 'uppercase', marginBottom: '1.5rem',
+          }}
+        >What I Offer</motion.p>
 
-              <ul style={{ listStyle: 'none', padding: 0 }}>
-                {service.features.map(f => (
-                  <li key={f} style={{
-                    display: 'flex', alignItems: 'center', gap: '8px',
-                    color: '#57534e', fontSize: '13px', marginBottom: '6px',
-                  }}>
-                    <FiCheck size={14} style={{ color: service.color, flexShrink: 0 }} />
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Process */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          style={{ marginBottom: '5rem' }}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            fontFamily: 'Playfair Display, serif',
+            fontSize: 'clamp(2.8rem, 6vw, 6rem)',
+            fontWeight: '700', color: '#f0ece6',
+            lineHeight: 1.05, letterSpacing: '-2px',
+            maxWidth: '750px', marginBottom: '1.5rem',
+          }}
         >
-          <h2 style={{
-            fontSize: 'clamp(1.6rem, 3vw, 2rem)', fontWeight: '700',
-            color: '#1c1917', textAlign: 'center',
-            marginBottom: '3rem', fontFamily: 'Space Grotesk, sans-serif',
-          }}>My Process</h2>
+          Services &<br />
+          <span style={{ fontStyle: 'italic', color: '#c9a882' }}>Expertise</span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.3 }}
+          style={{
+            color: 'rgba(240,236,230,0.4)', fontSize: '16px',
+            fontFamily: 'Inter, sans-serif', lineHeight: '1.7',
+            maxWidth: '500px',
+          }}
+        >
+          From concept to deployment — I provide end-to-end development services tailored precisely to your product and vision.
+        </motion.p>
+      </section>
+
+      {/* ── SERVICES LIST ────────────────────────────────────────────────────── */}
+      <section style={{
+        borderTop: '1px solid rgba(255,255,255,0.05)',
+        padding: '0 2rem',
+        maxWidth: '1240px', margin: '0 auto',
+      }}>
+        {services.map((s, i) => (
+          <motion.div
+            key={s.num}
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp} custom={i}
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'clamp(60px,8%,100px) 1fr clamp(160px,30%,340px)',
+              gap: '2.5rem', alignItems: 'start',
+              padding: '3.5rem 0',
+              borderBottom: '1px solid rgba(255,255,255,0.05)',
+              cursor: 'default',
+            }}
+          >
+            {/* Number */}
+            <div style={{
+              fontFamily: 'Playfair Display, serif',
+              fontSize: '2.5rem', fontWeight: '700',
+              color: 'rgba(201,168,130,0.15)',
+              lineHeight: 1, paddingTop: '4px',
+            }}>{s.num}</div>
+
+            {/* Title + desc */}
+            <div>
+              <h2 style={{
+                fontFamily: 'Playfair Display, serif',
+                fontSize: 'clamp(1.3rem, 2.5vw, 2rem)',
+                fontWeight: '600', color: '#f0ece6',
+                marginBottom: '0.9rem', lineHeight: 1.2,
+              }}>{s.title}</h2>
+              <p style={{
+                color: 'rgba(240,236,230,0.4)', fontSize: '14px',
+                fontFamily: 'Inter, sans-serif', lineHeight: '1.75',
+                maxWidth: '480px',
+              }}>{s.desc}</p>
+            </div>
+
+            {/* Tags */}
+            <div style={{
+              display: 'flex', flexWrap: 'wrap', gap: '7px',
+              paddingTop: '4px',
+            }}>
+              {s.tags.map(tag => (
+                <span key={tag} style={{
+                  padding: '5px 12px',
+                  background: '#181818',
+                  border: '1px solid rgba(255,255,255,0.07)',
+                  borderRadius: '6px',
+                  color: 'rgba(240,236,230,0.4)',
+                  fontSize: '11px', fontWeight: '500',
+                  fontFamily: 'Space Grotesk, sans-serif',
+                }}>{tag}</span>
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* ── PROCESS ──────────────────────────────────────────────────────────── */}
+      <section style={{
+        padding: '8rem 2rem',
+        background: '#0f0f0f',
+        borderTop: '1px solid rgba(255,255,255,0.05)',
+        marginTop: '2rem',
+      }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp}
+            style={{ marginBottom: '5rem' }}
+          >
+            <p style={{
+              color: '#c9a882', fontSize: '11px', letterSpacing: '3px',
+              fontFamily: 'Space Grotesk, sans-serif', fontWeight: '600',
+              textTransform: 'uppercase', marginBottom: '1.2rem',
+            }}>How I Work</p>
+            <h2 style={{
+              fontFamily: 'Playfair Display, serif',
+              fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+              fontWeight: '700', color: '#f0ece6',
+              lineHeight: 1.1, letterSpacing: '-1.5px',
+            }}>My Process</h2>
+          </motion.div>
 
           <div style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '1.5rem',
+            gap: '1.5px',
           }}>
             {process.map((p, i) => (
               <motion.div
                 key={p.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.12 }}
-                viewport={{ once: true }}
+                initial="hidden" whileInView="visible" viewport={{ once: true }}
+                variants={fadeUp} custom={i}
                 style={{
-                  background: '#f0ebe5',
-                  border: '1px solid rgba(0,0,0,0.07)',
-                  borderRadius: '16px', padding: '1.8rem',
+                  background: '#181818',
+                  border: '1px solid rgba(255,255,255,0.06)',
+                  borderRadius: '16px', padding: '2.5rem',
                   position: 'relative', overflow: 'hidden',
                 }}
               >
                 <div style={{
-                  position: 'absolute', top: '-10px', right: '-10px',
-                  fontSize: '80px', fontWeight: '900',
-                  color: 'rgba(86,61,53,0.06)',
-                  fontFamily: 'Space Grotesk, sans-serif', lineHeight: 1,
+                  position: 'absolute', top: '-15px', right: '-10px',
+                  fontFamily: 'Playfair Display, serif',
+                  fontSize: '7rem', fontWeight: '700',
+                  color: 'rgba(255,255,255,0.025)', lineHeight: 1, userSelect: 'none',
                 }}>{p.step}</div>
-                <div style={{ fontSize: '13px', fontWeight: '700', color: '#563d35', marginBottom: '8px', letterSpacing: '1px' }}>
-                  {p.step}
-                </div>
-                <h3 style={{ color: '#1c1917', fontSize: '16px', fontWeight: '600', marginBottom: '8px', fontFamily: 'Space Grotesk, sans-serif' }}>
-                  {p.title}
-                </h3>
-                <p style={{ color: '#78716c', fontSize: '13px', lineHeight: '1.7' }}>{p.desc}</p>
+
+                <div style={{
+                  fontSize: '11px', fontWeight: '700', color: '#c9a882',
+                  marginBottom: '1rem', letterSpacing: '1.5px',
+                  fontFamily: 'Space Grotesk, sans-serif', textTransform: 'uppercase',
+                }}>{p.step}</div>
+
+                <h3 style={{
+                  fontFamily: 'Playfair Display, serif',
+                  fontSize: '1.3rem', fontWeight: '600', color: '#f0ece6',
+                  marginBottom: '0.8rem',
+                }}>{p.title}</h3>
+                <p style={{
+                  color: 'rgba(240,236,230,0.4)', fontSize: '13.5px',
+                  fontFamily: 'Inter, sans-serif', lineHeight: '1.75',
+                }}>{p.desc}</p>
               </motion.div>
             ))}
           </div>
-        </motion.div>
+        </div>
+      </section>
 
-        {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          style={{
-            background: 'linear-gradient(135deg, rgba(86,61,53,0.08), rgba(86,61,53,0.06))',
-            border: '1px solid rgba(86,61,53,0.18)',
-            borderRadius: '20px', padding: '3rem 2rem', textAlign: 'center',
-          }}
-        >
-          <h2 style={{
-            fontSize: 'clamp(1.4rem, 3vw, 1.8rem)', fontWeight: '700',
-            color: '#1c1917', marginBottom: '1rem', fontFamily: 'Space Grotesk, sans-serif',
-          }}>Have a Project in Mind?</h2>
-          <p style={{ color: '#57534e', marginBottom: '2rem', maxWidth: '450px', margin: '0 auto 2rem', lineHeight: '1.7' }}>
-            Let's discuss your requirements and see how I can help bring your vision to life.
-          </p>
-          <Link to="/contact">
-            <motion.button
-              whileHover={{ scale: 1.05, boxShadow: '0 8px 30px rgba(86,61,53,0.3)' }}
-              whileTap={{ scale: 0.97 }}
-              style={{
-                background: 'linear-gradient(135deg, #563d35, #563d35)',
-                color: '#fff', border: 'none',
-                padding: '13px 28px', borderRadius: '11px',
-                fontSize: '15px', fontWeight: '600', cursor: 'pointer',
-                display: 'inline-flex', alignItems: 'center', gap: '8px',
-              }}
-            >Get in Touch <FiArrowRight /></motion.button>
-          </Link>
-        </motion.div>
-      </div>
+      {/* ── CTA ──────────────────────────────────────────────────────────────── */}
+      <section style={{
+        padding: '8rem 2rem',
+        textAlign: 'center', position: 'relative', overflow: 'hidden',
+      }}>
+        <div style={{
+          position: 'absolute', top: '50%', left: '50%',
+          transform: 'translate(-50%, -50%)',
+          width: '500px', height: '350px',
+          background: 'radial-gradient(ellipse, rgba(201,168,130,0.07) 0%, transparent 70%)',
+          filter: 'blur(50px)', pointerEvents: 'none',
+        }} />
+        <div style={{ position: 'relative', zIndex: 1, maxWidth: '600px', margin: '0 auto' }}>
+          <motion.h2
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp}
+            style={{
+              fontFamily: 'Playfair Display, serif',
+              fontSize: 'clamp(2rem, 4.5vw, 4rem)',
+              fontWeight: '700', color: '#f0ece6',
+              lineHeight: 1.1, letterSpacing: '-1.5px',
+              marginBottom: '1.2rem',
+            }}
+          >
+            Have a Project<br />
+            <span style={{ fontStyle: 'italic', color: '#c9a882' }}>in Mind?</span>
+          </motion.h2>
+
+          <motion.p
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp} custom={1}
+            style={{
+              color: 'rgba(240,236,230,0.4)', fontSize: '15px',
+              fontFamily: 'Inter, sans-serif', lineHeight: '1.7',
+              marginBottom: '2.5rem',
+            }}
+          >
+            Let's discuss your requirements and bring your vision to life.
+          </motion.p>
+
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp} custom={2}
+          >
+            <Link to="/contact" style={{ textDecoration: 'none' }}>
+              <motion.button
+                whileHover={{ scale: 1.04, boxShadow: '0 0 35px rgba(201,168,130,0.35)' }}
+                whileTap={{ scale: 0.97 }}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '8px',
+                  background: '#c9a882', color: '#0a0a0a',
+                  border: 'none', padding: '14px 32px', borderRadius: '9px',
+                  fontSize: '14px', fontWeight: '700', cursor: 'pointer',
+                  fontFamily: 'Space Grotesk, sans-serif',
+                }}
+              >
+                Get in Touch <FiArrowRight size={15} />
+              </motion.button>
+            </Link>
+          </motion.div>
+        </div>
+      </section>
     </main>
   )
 }

@@ -1,15 +1,11 @@
 import { motion } from 'framer-motion'
-import { FiDownload } from 'react-icons/fi'
+import { FiArrowRight } from 'react-icons/fi'
+import { Link } from 'react-router-dom'
 
 const skills = [
-  { name: 'React / Next.js', level: 95 },
-  { name: 'React Native', level: 90 },
-  { name: 'Node.js / Express', level: 88 },
-  { name: 'TypeScript', level: 85 },
-  { name: 'Flutter', level: 80 },
-  { name: 'MongoDB / PostgreSQL', level: 82 },
-  { name: 'AWS / Firebase', level: 75 },
-  { name: 'UI/UX Design', level: 78 },
+  'React', 'Next.js', 'TypeScript', 'Node.js', 'GraphQL',
+  'Flutter', 'React Native', 'PostgreSQL', 'MongoDB', 'Redis',
+  'AWS', 'Docker', 'Firebase', 'Figma', 'Tailwind CSS',
 ]
 
 const experience = [
@@ -31,207 +27,317 @@ const experience = [
     period: '2019 – 2020',
     desc: 'Developed responsive web applications and collaborated closely with design teams to deliver pixel-perfect UIs.',
   },
+  {
+    role: 'Junior Developer',
+    company: 'Software Firm',
+    period: '2016 – 2019',
+    desc: 'Contributed to full-stack web applications, gaining deep experience in both client and server-side technologies.',
+  },
 ]
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i = 0) => ({
+    opacity: 1, y: 0,
+    transition: { duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
+  }),
+}
 
 export default function About() {
   return (
-    <main style={{ paddingTop: '70px', background: '#e7e1db' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 1.5rem' }}>
+    <main style={{ paddingTop: '72px', background: '#0a0a0a' }}>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
+      {/* ── HERO ─────────────────────────────────────────────────────────────── */}
+      <section style={{
+        padding: '7rem 2rem 6rem',
+        maxWidth: '1240px', margin: '0 auto',
+        position: 'relative', overflow: 'hidden',
+      }}>
+        {/* Glow */}
+        <div style={{
+          position: 'absolute', top: 0, right: '10%',
+          width: '500px', height: '500px',
+          background: 'radial-gradient(ellipse, rgba(201,168,130,0.07) 0%, transparent 70%)',
+          filter: 'blur(60px)', pointerEvents: 'none',
+        }} />
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          style={{ textAlign: 'center', marginBottom: '5rem' }}
-        >
-          <span style={{
-            display: 'inline-block',
-            background: 'rgba(86,61,53,0.1)',
-            border: '1px solid rgba(86,61,53,0.25)',
-            color: '#563d35',
-            padding: '4px 14px', borderRadius: '100px',
-            fontSize: '12px', fontWeight: '500',
-            marginBottom: '1rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-          }}>About Me</span>
-          <h1 style={{
-            fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '800',
-            color: '#1c1917', letterSpacing: '-1px',
-            marginBottom: '1rem', fontFamily: 'Space Grotesk, sans-serif',
-          }}>
-            The Developer Behind
-            <span style={{
-              background: 'linear-gradient(135deg, #563d35, #563d35)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-            }}> the Work</span>
-          </h1>
-          <p style={{ color: '#57534e', fontSize: '16px', maxWidth: '550px', margin: '0 auto', lineHeight: '1.8' }}>
-            I'm a full-stack developer passionate about building digital products that make a real impact.
-          </p>
-        </motion.div>
+          style={{
+            color: '#c9a882', fontSize: '11px', letterSpacing: '3px',
+            fontFamily: 'Space Grotesk, sans-serif', fontWeight: '600',
+            textTransform: 'uppercase', marginBottom: '1.5rem',
+          }}
+        >About</motion.p>
 
-        {/* Bio + Photo */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          style={{
+            fontFamily: 'Playfair Display, serif',
+            fontSize: 'clamp(2.8rem, 6vw, 6rem)',
+            fontWeight: '700', color: '#f0ece6',
+            lineHeight: 1.05, letterSpacing: '-2px',
+            maxWidth: '800px', marginBottom: '2.5rem',
+          }}
+        >
+          The Story<br />
+          <span style={{ fontStyle: 'italic', color: '#c9a882' }}>Behind the Work</span>
+        </motion.h1>
+
+        {/* Two-col layout */}
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '4rem', marginBottom: '6rem', alignItems: 'center',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+          gap: '5rem', alignItems: 'start',
+          paddingTop: '2rem',
+          borderTop: '1px solid rgba(255,255,255,0.06)',
         }}>
+          {/* Left — visual + key facts */}
           <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{ display: 'flex', justifyContent: 'center' }}
+            initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
           >
+            {/* Avatar card */}
             <div style={{
-              width: '280px', height: '320px',
-              background: 'linear-gradient(135deg, rgba(86,61,53,0.1), rgba(86,61,53,0.07))',
-              border: '1px solid rgba(86,61,53,0.2)',
-              borderRadius: '24px',
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              width: '100%', aspectRatio: '4/5',
+              background: 'linear-gradient(160deg, #1a1410 0%, #0f0a08 100%)',
+              border: '1px solid rgba(255,255,255,0.06)',
+              borderRadius: '20px',
+              display: 'flex', flexDirection: 'column',
+              alignItems: 'center', justifyContent: 'center',
               position: 'relative', overflow: 'hidden',
+              marginBottom: '2rem',
+              maxWidth: '360px',
             }}>
+              {/* Ambient glow */}
               <div style={{
-                width: '120px', height: '120px',
-                background: 'linear-gradient(135deg, #563d35, #563d35)',
+                position: 'absolute', top: '20%', left: '50%',
+                transform: 'translateX(-50%)',
+                width: '200px', height: '200px',
+                background: 'radial-gradient(ellipse, rgba(201,168,130,0.15) 0%, transparent 70%)',
+                filter: 'blur(30px)', pointerEvents: 'none',
+              }} />
+              {/* Initials */}
+              <div style={{
+                width: '100px', height: '100px',
+                background: 'linear-gradient(135deg, #c9a882, #a07850)',
                 borderRadius: '50%',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '48px', fontWeight: '700', color: '#fff',
-                fontFamily: 'Space Grotesk, sans-serif',
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '2rem', fontWeight: '700', color: '#0a0a0a',
+                position: 'relative', zIndex: 1,
+                marginBottom: '1.5rem',
               }}>YR</div>
               <div style={{
-                position: 'absolute', bottom: '1.5rem',
-                background: 'rgba(231,225,219,0.95)',
-                border: '1px solid rgba(0,0,0,0.08)',
-                borderRadius: '12px', padding: '10px 20px', textAlign: 'center',
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '1.3rem', fontWeight: '600', color: '#f0ece6',
+                position: 'relative', zIndex: 1,
+              }}>Yaswanth Raja</div>
+              <div style={{
+                color: '#c9a882', fontSize: '12px',
+                fontFamily: 'Space Grotesk, sans-serif', letterSpacing: '1px',
+                position: 'relative', zIndex: 1, marginTop: '4px',
+              }}>Full-Stack Developer</div>
+
+              {/* Bottom stats */}
+              <div style={{
+                position: 'absolute', bottom: 0, left: 0, right: 0,
+                display: 'flex',
+                borderTop: '1px solid rgba(255,255,255,0.06)',
               }}>
-                <div style={{ color: '#1c1917', fontWeight: '600', fontSize: '15px' }}>Yaswanth Raja</div>
-                <div style={{ color: '#563d35', fontSize: '12px' }}>Full-Stack Developer</div>
+                {[{ val: '10+', label: 'Years' }, { val: '50+', label: 'Projects' }, { val: '30+', label: 'Clients' }].map((s, i) => (
+                  <div key={s.label} style={{
+                    flex: 1, textAlign: 'center',
+                    padding: '1rem 0.5rem',
+                    borderRight: i < 2 ? '1px solid rgba(255,255,255,0.06)' : 'none',
+                  }}>
+                    <div style={{
+                      fontFamily: 'Playfair Display, serif',
+                      fontSize: '1.2rem', fontWeight: '700', color: '#c9a882',
+                    }}>{s.val}</div>
+                    <div style={{
+                      fontSize: '10px', color: 'rgba(240,236,230,0.3)',
+                      fontFamily: 'Space Grotesk, sans-serif',
+                      letterSpacing: '0.5px', textTransform: 'uppercase',
+                    }}>{s.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>
 
+          {/* Right — bio */}
           <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            <h2 style={{
-              fontSize: '1.6rem', fontWeight: '700', color: '#1c1917',
-              marginBottom: '1rem', fontFamily: 'Space Grotesk, sans-serif',
-            }}>Hi, I'm Yaswanth 👋</h2>
-            <p style={{ color: '#57534e', lineHeight: '1.9', marginBottom: '1rem', fontSize: '15px' }}>
-              With over 5 years of experience, I specialize in building high-quality web and mobile applications.
-              My expertise spans the full stack — from pixel-perfect frontends to robust backend systems and cloud infrastructure.
+            <p style={{
+              fontFamily: 'Playfair Display, serif',
+              fontSize: 'clamp(1.1rem, 2vw, 1.35rem)',
+              fontStyle: 'italic', color: 'rgba(240,236,230,0.75)',
+              lineHeight: 1.8, marginBottom: '2rem',
+            }}>
+              "I believe the best digital products are those that feel inevitable — where every interaction is so natural it disappears into the background."
             </p>
-            <p style={{ color: '#57534e', lineHeight: '1.9', marginBottom: '1.5rem', fontSize: '15px' }}>
-              I'm driven by a passion for clean code, great user experiences, and solving real-world problems
-              through technology. Whether it's a startup MVP or an enterprise application, I bring the same
-              dedication and attention to detail.
+
+            <p style={{
+              color: 'rgba(240,236,230,0.5)', lineHeight: '1.9',
+              marginBottom: '1.2rem', fontSize: '15px',
+              fontFamily: 'Inter, sans-serif',
+            }}>
+              With over 10 years in the industry, I've had the privilege of building products
+              used by hundreds of thousands of people — from early-stage startup MVPs to
+              enterprise-scale platforms serving global audiences.
             </p>
+            <p style={{
+              color: 'rgba(240,236,230,0.5)', lineHeight: '1.9',
+              marginBottom: '2.5rem', fontSize: '15px',
+              fontFamily: 'Inter, sans-serif',
+            }}>
+              My work spans the full stack: performant React and Next.js frontends,
+              Node.js and GraphQL backends, cross-platform Flutter apps, and cloud
+              infrastructure on AWS. I care deeply about code quality, user experience,
+              and shipping things that actually work.
+            </p>
+
+            <Link to="/contact" style={{ textDecoration: 'none' }}>
+              <motion.button
+                whileHover={{ scale: 1.03, boxShadow: '0 0 25px rgba(201,168,130,0.25)' }}
+                whileTap={{ scale: 0.97 }}
+                style={{
+                  display: 'inline-flex', alignItems: 'center', gap: '8px',
+                  background: '#c9a882', color: '#0a0a0a',
+                  border: 'none', padding: '12px 24px', borderRadius: '9px',
+                  fontSize: '13px', fontWeight: '700', cursor: 'pointer',
+                  fontFamily: 'Space Grotesk, sans-serif',
+                }}
+              >
+                Let's Work Together <FiArrowRight size={14} />
+              </motion.button>
+            </Link>
           </motion.div>
         </div>
+      </section>
 
-        {/* Skills */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          style={{ marginBottom: '6rem' }}
-        >
-          <h2 style={{
-            fontSize: '1.8rem', fontWeight: '700', color: '#1c1917',
-            marginBottom: '2.5rem', fontFamily: 'Space Grotesk, sans-serif',
-          }}>Skills & Technologies</h2>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '1.2rem',
-          }}>
+      {/* ── SKILLS ───────────────────────────────────────────────────────────── */}
+      <section style={{
+        padding: '7rem 2rem',
+        borderTop: '1px solid rgba(255,255,255,0.05)',
+        background: '#0f0f0f',
+      }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp}
+            style={{ marginBottom: '4rem' }}
+          >
+            <p style={{
+              color: '#c9a882', fontSize: '11px', letterSpacing: '3px',
+              fontFamily: 'Space Grotesk, sans-serif', fontWeight: '600',
+              textTransform: 'uppercase', marginBottom: '1.2rem',
+            }}>Expertise</p>
+            <h2 style={{
+              fontFamily: 'Playfair Display, serif',
+              fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+              fontWeight: '700', color: '#f0ece6',
+              lineHeight: 1.1, letterSpacing: '-1.5px',
+            }}>Skills & Technologies</h2>
+          </motion.div>
+
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true }}
+            variants={fadeUp} custom={1}
+            style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}
+          >
             {skills.map((skill, i) => (
-              <motion.div
-                key={skill.name}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.08 }}
+              <motion.span
+                key={skill}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ delay: i * 0.04 }}
                 viewport={{ once: true }}
-              >
-                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                  <span style={{ color: '#292524', fontSize: '14px', fontWeight: '500' }}>{skill.name}</span>
-                  <span style={{ color: '#563d35', fontSize: '13px', fontWeight: '600' }}>{skill.level}%</span>
-                </div>
-                <div style={{
-                  height: '6px', background: 'rgba(0,0,0,0.08)',
-                  borderRadius: '100px', overflow: 'hidden',
-                }}>
-                  <motion.div
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${skill.level}%` }}
-                    transition={{ duration: 1, delay: 0.2 + i * 0.06, ease: 'easeOut' }}
-                    viewport={{ once: true }}
-                    style={{
-                      height: '100%',
-                      background: 'linear-gradient(90deg, #563d35, #563d35)',
-                      borderRadius: '100px',
-                    }}
-                  />
-                </div>
-              </motion.div>
+                whileHover={{ borderColor: 'rgba(201,168,130,0.4)', color: '#c9a882' }}
+                style={{
+                  padding: '9px 18px',
+                  background: '#181818',
+                  border: '1px solid rgba(255,255,255,0.07)',
+                  borderRadius: '8px',
+                  color: 'rgba(240,236,230,0.55)',
+                  fontSize: '13px', fontWeight: '500',
+                  fontFamily: 'Space Grotesk, sans-serif',
+                  cursor: 'default', transition: 'all 0.2s ease',
+                }}
+              >{skill}</motion.span>
             ))}
-          </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ── EXPERIENCE ───────────────────────────────────────────────────────── */}
+      <section style={{ padding: '7rem 2rem', maxWidth: '1240px', margin: '0 auto' }}>
+        <motion.div
+          initial="hidden" whileInView="visible" viewport={{ once: true }}
+          variants={fadeUp}
+          style={{ marginBottom: '4rem' }}
+        >
+          <p style={{
+            color: '#c9a882', fontSize: '11px', letterSpacing: '3px',
+            fontFamily: 'Space Grotesk, sans-serif', fontWeight: '600',
+            textTransform: 'uppercase', marginBottom: '1.2rem',
+          }}>Career</p>
+          <h2 style={{
+            fontFamily: 'Playfair Display, serif',
+            fontSize: 'clamp(2rem, 4vw, 3.5rem)',
+            fontWeight: '700', color: '#f0ece6',
+            lineHeight: 1.1, letterSpacing: '-1.5px',
+          }}>Experience</h2>
         </motion.div>
 
-        {/* Experience */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <h2 style={{
-            fontSize: '1.8rem', fontWeight: '700', color: '#1c1917',
-            marginBottom: '2.5rem', fontFamily: 'Space Grotesk, sans-serif',
-          }}>Experience</h2>
-          <div style={{ position: 'relative' }}>
-            <div style={{
-              position: 'absolute', left: '16px', top: 0, bottom: 0,
-              width: '2px',
-              background: 'linear-gradient(180deg, #563d35, transparent)',
-            }} />
-            {experience.map((exp, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.15 }}
-                viewport={{ once: true }}
-                style={{ paddingLeft: '3rem', paddingBottom: '2.5rem', position: 'relative' }}
-              >
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {experience.map((exp, i) => (
+            <motion.div
+              key={i}
+              initial="hidden" whileInView="visible" viewport={{ once: true }}
+              variants={fadeUp} custom={i}
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'clamp(100px, 20%, 200px) 1fr',
+                gap: '2rem', padding: '2.5rem 0',
+                borderBottom: i < experience.length - 1
+                  ? '1px solid rgba(255,255,255,0.05)'
+                  : 'none',
+              }}
+            >
+              {/* Left — period */}
+              <div>
+                <span style={{
+                  color: 'rgba(240,236,230,0.25)', fontSize: '12px',
+                  fontFamily: 'Space Grotesk, sans-serif', letterSpacing: '0.5px',
+                }}>{exp.period}</span>
+              </div>
+              {/* Right — content */}
+              <div>
+                <h3 style={{
+                  fontFamily: 'Playfair Display, serif',
+                  fontSize: '1.25rem', fontWeight: '600', color: '#f0ece6',
+                  marginBottom: '4px',
+                }}>{exp.role}</h3>
                 <div style={{
-                  position: 'absolute', left: '9px', top: '4px',
-                  width: '16px', height: '16px',
-                  background: 'linear-gradient(135deg, #563d35, #563d35)',
-                  borderRadius: '50%', border: '2px solid #e7e1db',
-                }} />
-                <div style={{
-                  background: '#f0ebe5',
-                  border: '1px solid rgba(0,0,0,0.07)',
-                  borderRadius: '14px', padding: '1.4rem',
-                }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', marginBottom: '6px' }}>
-                    <h3 style={{ color: '#1c1917', fontWeight: '600', fontSize: '16px', fontFamily: 'Space Grotesk, sans-serif' }}>{exp.role}</h3>
-                    <span style={{
-                      background: 'rgba(86,61,53,0.1)',
-                      color: '#563d35', padding: '2px 10px',
-                      borderRadius: '100px', fontSize: '12px', fontWeight: '500',
-                    }}>{exp.period}</span>
-                  </div>
-                  <div style={{ color: '#563d35', fontSize: '13px', marginBottom: '8px', fontWeight: '500' }}>{exp.company}</div>
-                  <p style={{ color: '#78716c', fontSize: '14px', lineHeight: '1.7' }}>{exp.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
+                  color: '#c9a882', fontSize: '12px',
+                  fontFamily: 'Space Grotesk, sans-serif',
+                  letterSpacing: '0.5px', marginBottom: '10px',
+                }}>{exp.company}</div>
+                <p style={{
+                  color: 'rgba(240,236,230,0.4)', fontSize: '14px',
+                  fontFamily: 'Inter, sans-serif', lineHeight: '1.7',
+                }}>{exp.desc}</p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
     </main>
   )
 }

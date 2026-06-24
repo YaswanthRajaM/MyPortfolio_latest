@@ -1,23 +1,26 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { FiMail, FiMapPin, FiClock, FiSend, FiGithub, FiLinkedin, FiTwitter } from 'react-icons/fi'
-
-const contactInfo = [
-  { icon: <FiMail size={20} />, label: 'Email', value: 'hello@yaswanth.dev', color: '#563d35' },
-  { icon: <FiMapPin size={20} />, label: 'Location', value: 'India (Remote Worldwide)', color: '#10b981' },
-  { icon: <FiClock size={20} />, label: 'Response Time', value: 'Within 24 hours', color: '#f59e0b' },
-]
+import { FiMail, FiSend, FiGithub, FiLinkedin, FiTwitter, FiArrowUpRight } from 'react-icons/fi'
 
 const socials = [
-  { icon: <FiGithub size={20} />, href: 'https://github.com', label: 'GitHub' },
-  { icon: <FiLinkedin size={20} />, href: 'https://linkedin.com', label: 'LinkedIn' },
-  { icon: <FiTwitter size={20} />, href: 'https://twitter.com', label: 'Twitter' },
+  { icon: <FiGithub size={18} />, href: 'https://github.com', label: 'GitHub' },
+  { icon: <FiLinkedin size={18} />, href: 'https://linkedin.com', label: 'LinkedIn' },
+  { icon: <FiTwitter size={18} />, href: 'https://twitter.com', label: 'Twitter' },
 ]
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: (i = 0) => ({
+    opacity: 1, y: 0,
+    transition: { duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] },
+  }),
+}
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [submitted, setSubmitted] = useState(false)
   const [sending, setSending] = useState(false)
+  const [focused, setFocused] = useState(null)
 
   const handleChange = e => setForm({ ...form, [e.target.name]: e.target.value })
 
@@ -29,237 +32,270 @@ export default function Contact() {
     setSubmitted(true)
   }
 
-  const inputStyle = {
+  const fieldStyle = (name) => ({
     width: '100%',
-    background: '#e7e1db',
-    border: '1px solid rgba(0,0,0,0.1)',
-    borderRadius: '10px',
-    padding: '12px 16px',
-    color: '#1c1917',
-    fontSize: '14px',
+    background: 'transparent',
+    border: 'none',
+    borderBottom: `1px solid ${focused === name ? 'rgba(201,168,130,0.6)' : 'rgba(255,255,255,0.1)'}`,
+    padding: '12px 0',
+    color: '#f0ece6',
+    fontSize: '15px',
     outline: 'none',
-    transition: 'border-color 0.2s',
+    transition: 'border-color 0.25s ease',
     fontFamily: 'Inter, sans-serif',
-  }
+    caretColor: '#c9a882',
+  })
 
   const labelStyle = {
     display: 'block',
-    color: '#57534e',
-    fontSize: '13px',
-    fontWeight: '500',
-    marginBottom: '6px',
+    color: 'rgba(240,236,230,0.3)',
+    fontSize: '11px',
+    fontWeight: '600',
+    marginBottom: '4px',
+    fontFamily: 'Space Grotesk, sans-serif',
+    letterSpacing: '1.5px',
+    textTransform: 'uppercase',
   }
 
   return (
-    <main style={{ paddingTop: '70px', background: '#e7e1db' }}>
-      <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '4rem 1.5rem' }}>
+    <main style={{ paddingTop: '72px', background: '#0a0a0a' }}>
+      <section style={{
+        minHeight: 'calc(100vh - 72px)',
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        gap: '0',
+      }}>
 
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          style={{ textAlign: 'center', marginBottom: '4rem' }}
-        >
-          <span style={{
-            display: 'inline-block',
-            background: 'rgba(86,61,53,0.1)',
-            border: '1px solid rgba(86,61,53,0.25)',
-            color: '#563d35',
-            padding: '4px 14px', borderRadius: '100px',
-            fontSize: '12px', fontWeight: '500',
-            marginBottom: '1rem', letterSpacing: '0.5px', textTransform: 'uppercase',
-          }}>Let's Connect</span>
-          <h1 style={{
-            fontSize: 'clamp(2rem, 5vw, 3rem)', fontWeight: '800',
-            color: '#1c1917', letterSpacing: '-1px',
-            marginBottom: '1rem', fontFamily: 'Space Grotesk, sans-serif',
-          }}>
-            Start a
-            <span style={{
-              background: 'linear-gradient(135deg, #563d35, #563d35)',
-              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
-            }}> Conversation</span>
-          </h1>
-          <p style={{ color: '#57534e', fontSize: '16px', maxWidth: '480px', margin: '0 auto' }}>
-            Have a project in mind? I'd love to hear about it. Drop me a message and let's make it happen.
-          </p>
-        </motion.div>
-
+        {/* ── LEFT ───────────────────────────────────────────────────────── */}
         <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '3rem', alignItems: 'start',
+          padding: 'clamp(4rem, 8vw, 8rem) 2rem clamp(4rem, 8vw, 8rem) clamp(2rem, 8vw, 8rem)',
+          borderRight: '1px solid rgba(255,255,255,0.05)',
+          position: 'relative', overflow: 'hidden',
+          display: 'flex', flexDirection: 'column', justifyContent: 'center',
         }}>
-          {/* Left */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-          >
-            <h2 style={{
-              color: '#1c1917', fontSize: '20px', fontWeight: '700',
-              marginBottom: '1.5rem', fontFamily: 'Space Grotesk, sans-serif',
-            }}>Get in Touch</h2>
+          {/* Glow */}
+          <div style={{
+            position: 'absolute', bottom: '10%', left: '-10%',
+            width: '400px', height: '400px',
+            background: 'radial-gradient(ellipse, rgba(201,168,130,0.07) 0%, transparent 70%)',
+            filter: 'blur(60px)', pointerEvents: 'none',
+          }} />
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2.5rem' }}>
-              {contactInfo.map(info => (
-                <div key={info.label} style={{
-                  display: 'flex', alignItems: 'center', gap: '14px',
-                  background: '#f0ebe5',
-                  border: '1px solid rgba(0,0,0,0.07)',
-                  borderRadius: '12px', padding: '14px 16px',
-                }}>
-                  <div style={{
-                    width: '42px', height: '42px',
-                    background: `${info.color}12`,
-                    border: `1px solid ${info.color}28`,
-                    borderRadius: '10px',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    color: info.color, flexShrink: 0,
-                  }}>{info.icon}</div>
-                  <div>
-                    <div style={{ color: '#a8a29e', fontSize: '11px', marginBottom: '2px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                      {info.label}
-                    </div>
-                    <div style={{ color: '#1c1917', fontSize: '14px', fontWeight: '500' }}>{info.value}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <h3 style={{ color: '#78716c', fontSize: '13px', fontWeight: '500', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-              Follow Me
-            </h3>
-            <div style={{ display: 'flex', gap: '10px' }}>
-              {socials.map(s => (
-                <motion.a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ y: -3, scale: 1.1 }}
-                  aria-label={s.label}
-                  style={{
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    width: '44px', height: '44px',
-                    background: 'rgba(0,0,0,0.05)',
-                    border: '1px solid rgba(0,0,0,0.08)',
-                    borderRadius: '11px', color: '#78716c',
-                    textDecoration: 'none', transition: 'all 0.2s',
-                  }}
-                  onMouseEnter={e => { e.currentTarget.style.color = '#563d35'; e.currentTarget.style.borderColor = 'rgba(86,61,53,0.4)' }}
-                  onMouseLeave={e => { e.currentTarget.style.color = '#78716c'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.08)' }}
-                >{s.icon}</motion.a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right - Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
             style={{
-              background: '#f0ebe5',
-              border: '1px solid rgba(0,0,0,0.07)',
-              borderRadius: '20px', padding: '2rem',
+              color: '#c9a882', fontSize: '11px', letterSpacing: '3px',
+              fontFamily: 'Space Grotesk, sans-serif', fontWeight: '600',
+              textTransform: 'uppercase', marginBottom: '1.5rem',
+            }}
+          >Contact</motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            style={{
+              fontFamily: 'Playfair Display, serif',
+              fontSize: 'clamp(2.8rem, 5.5vw, 5.5rem)',
+              fontWeight: '700', color: '#f0ece6',
+              lineHeight: 1.05, letterSpacing: '-2px',
+              marginBottom: '2rem',
             }}
           >
-            {submitted ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                style={{ textAlign: 'center', padding: '2rem 0' }}
-              >
-                <div style={{ fontSize: '60px', marginBottom: '1rem' }}>🎉</div>
-                <h3 style={{ color: '#1c1917', fontSize: '20px', fontWeight: '700', marginBottom: '8px', fontFamily: 'Space Grotesk, sans-serif' }}>
-                  Message Sent!
-                </h3>
-                <p style={{ color: '#57534e', fontSize: '14px' }}>
-                  Thanks for reaching out. I'll get back to you within 24 hours.
-                </p>
-                <button
-                  onClick={() => { setSubmitted(false); setForm({ name: '', email: '', subject: '', message: '' }) }}
-                  style={{
-                    marginTop: '1.5rem',
-                    background: 'rgba(86,61,53,0.1)',
-                    border: '1px solid rgba(86,61,53,0.25)',
-                    color: '#563d35', padding: '10px 20px',
-                    borderRadius: '10px', cursor: 'pointer', fontSize: '14px',
-                  }}
-                >Send Another</button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleSubmit}>
-                <h2 style={{
-                  color: '#1c1917', fontSize: '18px', fontWeight: '700',
-                  marginBottom: '1.8rem', fontFamily: 'Space Grotesk, sans-serif',
-                }}>Send a Message</h2>
+            Let's<br />
+            <span style={{ fontStyle: 'italic', color: '#c9a882' }}>Talk.</span>
+          </motion.h1>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
-                  <div>
-                    <label style={labelStyle}>Name *</label>
-                    <input
-                      name="name" value={form.name} onChange={handleChange} required
-                      placeholder="Your name" style={inputStyle}
-                      onFocus={e => e.target.style.borderColor = 'rgba(86,61,53,0.5)'}
-                      onBlur={e => e.target.style.borderColor = 'rgba(0,0,0,0.1)'}
-                    />
-                  </div>
-                  <div>
-                    <label style={labelStyle}>Email *</label>
-                    <input
-                      name="email" type="email" value={form.email} onChange={handleChange} required
-                      placeholder="your@email.com" style={inputStyle}
-                      onFocus={e => e.target.style.borderColor = 'rgba(86,61,53,0.5)'}
-                      onBlur={e => e.target.style.borderColor = 'rgba(0,0,0,0.1)'}
-                    />
-                  </div>
-                </div>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            style={{
+              color: 'rgba(240,236,230,0.4)', fontSize: '15px',
+              fontFamily: 'Inter, sans-serif', lineHeight: '1.8',
+              maxWidth: '380px', marginBottom: '3rem',
+            }}
+          >
+            Have a project in mind, or just want to say hello? Drop me a message and I'll respond within 24 hours.
+          </motion.p>
 
-                <div style={{ marginBottom: '1rem' }}>
-                  <label style={labelStyle}>Subject</label>
-                  <input
-                    name="subject" value={form.subject} onChange={handleChange}
-                    placeholder="Project inquiry, collaboration..." style={inputStyle}
-                    onFocus={e => e.target.style.borderColor = 'rgba(86,61,53,0.5)'}
-                    onBlur={e => e.target.style.borderColor = 'rgba(0,0,0,0.1)'}
-                  />
-                </div>
+          {/* Email */}
+          <motion.a
+            href="mailto:hello@yaswanth.dev"
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            whileHover={{ x: 4 }}
+            style={{
+              display: 'inline-flex', alignItems: 'center', gap: '10px',
+              color: '#f0ece6', textDecoration: 'none',
+              marginBottom: '3rem',
+            }}
+          >
+            <FiMail size={16} style={{ color: '#c9a882' }} />
+            <span style={{
+              fontFamily: 'Space Grotesk, sans-serif',
+              fontSize: '15px', fontWeight: '500',
+            }}>hello@yaswanth.dev</span>
+            <FiArrowUpRight size={14} style={{ color: '#c9a882' }} />
+          </motion.a>
 
-                <div style={{ marginBottom: '1.5rem' }}>
-                  <label style={labelStyle}>Message *</label>
-                  <textarea
-                    name="message" value={form.message} onChange={handleChange} required
-                    placeholder="Tell me about your project..."
-                    rows={5}
-                    style={{ ...inputStyle, resize: 'vertical', minHeight: '120px' }}
-                    onFocus={e => e.target.style.borderColor = 'rgba(86,61,53,0.5)'}
-                    onBlur={e => e.target.style.borderColor = 'rgba(0,0,0,0.1)'}
-                  />
-                </div>
-
-                <motion.button
-                  type="submit" disabled={sending}
-                  whileHover={{ scale: 1.02, boxShadow: '0 8px 25px rgba(86,61,53,0.3)' }}
-                  whileTap={{ scale: 0.98 }}
-                  style={{
-                    width: '100%',
-                    background: sending ? 'rgba(86,61,53,0.5)' : 'linear-gradient(135deg, #563d35, #563d35)',
-                    color: '#fff', border: 'none',
-                    padding: '13px', borderRadius: '11px',
-                    fontSize: '15px', fontWeight: '600',
-                    cursor: sending ? 'not-allowed' : 'pointer',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                  }}
-                >
-                  {sending ? <>Sending...</> : <><FiSend size={16} /> Send Message</>}
-                </motion.button>
-              </form>
-            )}
+          {/* Socials */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.55 }}
+            style={{ display: 'flex', gap: '10px' }}
+          >
+            {socials.map(s => (
+              <motion.a
+                key={s.label}
+                href={s.href} target="_blank" rel="noopener noreferrer"
+                whileHover={{ y: -3 }} aria-label={s.label}
+                style={{
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  width: '42px', height: '42px',
+                  background: 'rgba(255,255,255,0.04)',
+                  border: '1px solid rgba(255,255,255,0.08)',
+                  borderRadius: '10px', color: 'rgba(240,236,230,0.4)',
+                  textDecoration: 'none', transition: 'all 0.2s',
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.color = '#c9a882'
+                  e.currentTarget.style.borderColor = 'rgba(201,168,130,0.3)'
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.color = 'rgba(240,236,230,0.4)'
+                  e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)'
+                }}
+              >{s.icon}</motion.a>
+            ))}
           </motion.div>
         </div>
-      </div>
+
+        {/* ── RIGHT — FORM ───────────────────────────────────────────────── */}
+        <div style={{
+          padding: 'clamp(4rem, 8vw, 8rem) clamp(2rem, 8vw, 8rem) clamp(4rem, 8vw, 8rem) 2rem',
+          display: 'flex', flexDirection: 'column', justifyContent: 'center',
+          background: '#0a0a0a',
+        }}>
+          {submitted ? (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              style={{ maxWidth: '480px' }}
+            >
+              <div style={{
+                width: '60px', height: '60px',
+                background: 'rgba(201,168,130,0.1)',
+                border: '1px solid rgba(201,168,130,0.25)',
+                borderRadius: '50%',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                marginBottom: '2rem',
+              }}>
+                <FiSend size={22} style={{ color: '#c9a882' }} />
+              </div>
+              <h3 style={{
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '2rem', fontWeight: '700', color: '#f0ece6',
+                marginBottom: '0.8rem',
+              }}>Message Sent</h3>
+              <p style={{
+                color: 'rgba(240,236,230,0.4)', fontSize: '15px',
+                fontFamily: 'Inter, sans-serif', lineHeight: '1.7',
+                marginBottom: '2rem',
+              }}>
+                Thank you for reaching out. I'll get back to you within 24 hours.
+              </p>
+              <button
+                onClick={() => { setSubmitted(false); setForm({ name: '', email: '', subject: '', message: '' }) }}
+                style={{
+                  background: 'transparent',
+                  border: '1px solid rgba(255,255,255,0.1)',
+                  color: 'rgba(240,236,230,0.5)',
+                  padding: '10px 22px', borderRadius: '8px',
+                  cursor: 'pointer', fontSize: '13px',
+                  fontFamily: 'Space Grotesk, sans-serif', fontWeight: '600',
+                }}
+              >Send Another</button>
+            </motion.div>
+          ) : (
+            <motion.form
+              onSubmit={handleSubmit}
+              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              style={{ maxWidth: '480px' }}
+            >
+              <h2 style={{
+                fontFamily: 'Playfair Display, serif',
+                fontSize: '1.8rem', fontWeight: '600', color: '#f0ece6',
+                marginBottom: '2.5rem',
+              }}>Send a Message</h2>
+
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', marginBottom: '2rem' }}>
+                <div>
+                  <label style={labelStyle}>Name</label>
+                  <input
+                    name="name" value={form.name} onChange={handleChange} required
+                    placeholder="Your name"
+                    style={fieldStyle('name')}
+                    onFocus={() => setFocused('name')}
+                    onBlur={() => setFocused(null)}
+                  />
+                </div>
+                <div>
+                  <label style={labelStyle}>Email</label>
+                  <input
+                    name="email" type="email" value={form.email} onChange={handleChange} required
+                    placeholder="your@email.com"
+                    style={fieldStyle('email')}
+                    onFocus={() => setFocused('email')}
+                    onBlur={() => setFocused(null)}
+                  />
+                </div>
+              </div>
+
+              <div style={{ marginBottom: '2rem' }}>
+                <label style={labelStyle}>Subject</label>
+                <input
+                  name="subject" value={form.subject} onChange={handleChange}
+                  placeholder="Project inquiry..."
+                  style={fieldStyle('subject')}
+                  onFocus={() => setFocused('subject')}
+                  onBlur={() => setFocused(null)}
+                />
+              </div>
+
+              <div style={{ marginBottom: '3rem' }}>
+                <label style={labelStyle}>Message</label>
+                <textarea
+                  name="message" value={form.message} onChange={handleChange} required
+                  placeholder="Tell me about your project..."
+                  rows={5}
+                  style={{ ...fieldStyle('message'), resize: 'none' }}
+                  onFocus={() => setFocused('message')}
+                  onBlur={() => setFocused(null)}
+                />
+              </div>
+
+              <motion.button
+                type="submit" disabled={sending}
+                whileHover={{ scale: 1.02, boxShadow: '0 0 30px rgba(201,168,130,0.3)' }}
+                whileTap={{ scale: 0.98 }}
+                style={{
+                  width: '100%',
+                  background: sending ? 'rgba(201,168,130,0.5)' : '#c9a882',
+                  color: '#0a0a0a', border: 'none',
+                  padding: '15px', borderRadius: '9px',
+                  fontSize: '14px', fontWeight: '700',
+                  cursor: sending ? 'not-allowed' : 'pointer',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+                  fontFamily: 'Space Grotesk, sans-serif',
+                }}
+              >
+                {sending ? 'Sending...' : <><FiSend size={15} /> Send Message</>}
+              </motion.button>
+            </motion.form>
+          )}
+        </div>
+      </section>
     </main>
   )
 }
